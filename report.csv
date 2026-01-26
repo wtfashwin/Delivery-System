@@ -1,0 +1,4 @@
+agent_id,packages_delivered,total_distance,efficiency,is_best
+A1,2,121.21,60.61,no
+A2,2,79.21,39.6,no
+A3,1,14.14,14.14,yes

@@ -1,0 +1,22 @@
+# python
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+env/
+venv/
+.venv/
+
+# test output files (keep report.json and report.csv)
+*_report.json
+*_report.csv
+
+# ide
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# os
+.DS_Store
+Thumbs.db
