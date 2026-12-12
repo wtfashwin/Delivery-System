@@ -6,6 +6,7 @@ import json
 import sys
 import random
 import csv
+import os
 
 
 # reads json file and returns the parsed data
@@ -61,6 +62,9 @@ def assign_packages_to_agents(data):
     warehouses = data['warehouses']
     agents = data['agents']
     packages = data['packages']
+
+    if not agents:
+        raise ValueError('The input needs at least one agent')
 
     # initialize empty assignment list for each agent
     assignments = {agent_id: [] for agent_id in agents}
@@ -299,6 +303,14 @@ def export_to_csv(results, best_agent, file_path):
     print(f"CSV exported to {file_path}")
 
 
+# the csv report sits next to the json report; it never shares or replaces its path
+def csv_path_for(output_file):
+    csv_file = os.path.splitext(output_file)[0] + '.csv'
+    if csv_file == output_file:
+        csv_file += '.csv'
+    return csv_file
+
+
 # main simulation runner
 def run_simulation(input_file, output_file='report.json', enable_delays=True,
                    show_ascii=True, add_random_agent=True):
@@ -341,7 +353,7 @@ def run_simulation(input_file, output_file='report.json', enable_delays=True,
     print(f"\nReport saved to {output_file}")
 
     # export to csv
-    csv_file = output_file.replace('.json', '.csv')
+    csv_file = csv_path_for(output_file)
     export_to_csv(results, best_agent, csv_file)
 
     # print summary
@@ -408,6 +420,9 @@ def main():
         sys.exit(1)
     except KeyError as e:
         print(f"Error: Missing field - {e}")
+        sys.exit(1)
+    except ValueError as e:
+        print(f"Error: {e}")
         sys.exit(1)
 
 
